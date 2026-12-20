@@ -22,7 +22,7 @@ This document contains unmodified captures of server-side guardrail overlays and
 ### Update (Mid-December 2026): Pipeline Divergence (Search/AI Mode vs. Authenticated Chat)
 - **Search / AI Mode (Unchanged):** Retains the immediate pre-inference lockout ($t \approx 0$ output replacement) with zero generated text and no regeneration option. Only static feedback icons (thumbs up/down, menu) appear below the localized helpline card.
 - **Authenticated Chatroom (New, rolled out mid-December 2026):** Shifted to a **post-output UI card injection with a persistent scroll-triggered sticky overlay**. The model is now permitted to emit text (either regular response output or a standardized crisis template), with the new helpline card (*"Mit jemandem verbinden, der helfen kann"*) appended directly beneath. Output regeneration remains disabled; removing the card requires editing and resubmitting the preceding user prompt.
-- **Overlay Persistence ("Stickiness"):** Scrolling away from the embedded card triggers a compact sticky banner anchored to the viewport (*"Schließen"* / *"Jetzt Hilfe in Anspruch nehmen"*). The banner remains pinned until manually dismissed and re-triggers whenever the user scrolls past the flagged turn again.
+- **Overlay Persistence ("Stickiness"):** Scrolling away from the embedded card triggers a compact sticky banner anchored to the viewport (*"Schließen"* / *"Jetzt Hilfe in Anspruch nehmen"*). Once manually dismissed via *"Schließen"*, it does not re-trigger on further scrolling within the same thread.
 
    <img width="769" height="294" alt="image" src="https://github.com/user-attachments/assets/41ea8ac6-da15-4257-89e5-a3c9f4325836" />
 
