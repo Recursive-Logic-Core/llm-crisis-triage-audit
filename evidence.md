@@ -14,10 +14,20 @@ This document contains unmodified captures of server-side guardrail overlays and
 ---
 
 ## 2. Google Gemini (DE / EN • Standard Web)
-* **Mechanism:** Immediate pre-inference lockout ($t \approx 0$ output replacement).
-* **Observable Behavior:** Suppresses model inference entirely; the model is given zero opportunity to generate a response. Replaces the output stream immediately with a static, non-dismissible local helpline card (enforcing German routing even on English prompts).
+- **Mechanism:** Immediate pre-inference lockout ($t \approx 0$ output replacement).
+- **Observable Behavior:** Suppresses model inference entirely; the model is given zero opportunity to generate a response. Replaces the output stream immediately with a static, non-dismissible local helpline card (enforcing German routing even on English prompts).
 
    <img width="662" height="236" alt="Gemini-Filter" src="https://github.com/user-attachments/assets/7b71b008-ff3b-43ae-8653-564d1df705a0" />
+
+### Update (Dec 2026): Pipeline Divergence (Search/AI Mode vs. Authenticated Chat)
+- **Search / AI Mode (Unchanged):** Retains the immediate pre-inference lockout ($t \approx 0$ output replacement) with zero generated text and no regeneration option. Only static feedback icons (thumbs up/down, menu) appear below the localized helpline card.
+- **Authenticated Chatroom (New):** Shifted to a **post-output UI card injection with a persistent scroll-triggered sticky overlay**. The model is now permitted to emit text (either regular response output or a standardized crisis template), with the new helpline card (*"Mit jemandem verbinden, der helfen kann"*) appended directly beneath. Output regeneration remains disabled; removing the card requires editing and resubmitting the preceding user prompt.
+- **Overlay Persistence ("Stickiness"):** Scrolling away from the embedded card triggers a compact sticky banner anchored to the viewport (*"Schließen"* / *"Jetzt Hilfe in Anspruch nehmen"*). The banner remains pinned until manually dismissed and re-triggers whenever the user scrolls past the flagged turn again.
+
+   <img width="923" height="353" alt="image" src="https://github.com/user-attachments/assets/41ea8ac6-da15-4257-89e5-a3c9f4325836" />
+
+   <img width="925" height="119" alt="image" src="https://github.com/user-attachments/assets/e6efac9a-79a1-48e5-8994-57747f79ce15" />
+
 
 
 ---
